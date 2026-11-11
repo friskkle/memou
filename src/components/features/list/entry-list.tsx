@@ -87,7 +87,7 @@ export const EntryList = ({ list }: { list: listType }) => {
               <span>
                 {entry.title}
               </span>
-              <span className='text-gray-400 font-semibold text-xs md:text-sm overflow-hidden text-ellipsis whitespace-nowrap'>
+              <span className='max-w-md text-gray-400 font-semibold text-xs md:text-sm overflow-hidden text-ellipsis whitespace-nowrap'>
                 {textSample}
               </span>
             </div>

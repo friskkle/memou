@@ -157,7 +157,7 @@ export function Spinner({ ideas, onSpin, onPlan, disabled }: SpinnerProps) {
         y: (rect.top + rect.height) / window.innerHeight,
       },
     });
-  }, [ideas, spinning, disabled, controls, onSpin]);
+  }, [ideas, spinning, disabled, controls, onSpin, reelItems]);
 
   return (
     <div className="rounded-lg border border-stone-200 bg-white shadow-sm h-fit">

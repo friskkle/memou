@@ -64,14 +64,14 @@ const Journals = async (props: {
           <PrimaryButton size="small">New Journal</PrimaryButton>
         </Link>
       </header>
-      <div className='flex gap-4 items-start'>
-        <div className="mb-4 flex-5">
+      <div className='flex flex-col sm:flex-row gap-4 items-start'>
+        <aside className='flex-2 w-full sm:w-auto sm:order-2'>
+          <InvitesList invites={invites} />
+        </aside>
+        <div className="mb-4 flex-5 w-full sm:order-1">
           <SearchInput placeholder="Search journal by name..." className='mb-4' />
           <JournalList list={journals} />
           <Pagination totalCount={totalCount} itemsPerPage={10} />
-        </div>
-        <div className='flex-2'>
-          <InvitesList invites={invites} />
         </div>
       </div>
     </div>
