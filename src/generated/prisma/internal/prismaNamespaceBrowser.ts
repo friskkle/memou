@@ -117,13 +117,13 @@ export const Date_ideasScalarFieldEnum = {
   description: 'description',
   category: 'category',
   budget: 'budget',
-  priority: 'priority',
   added_by: 'added_by',
   created_at: 'created_at',
   status: 'status',
   planned_at: 'planned_at',
   completed_at: 'completed_at',
-  completed_note: 'completed_note'
+  completed_note: 'completed_note',
+  priority: 'priority'
 } as const
 
 export type Date_ideasScalarFieldEnum = (typeof Date_ideasScalarFieldEnum)[keyof typeof Date_ideasScalarFieldEnum]

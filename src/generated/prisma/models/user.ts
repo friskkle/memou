@@ -201,10 +201,10 @@ export type userWhereInput = {
   account?: Prisma.AccountListRelationFilter
   date_ideas?: Prisma.Date_ideasListRelationFilter
   journal_entries?: Prisma.Journal_entriesListRelationFilter
+  journal_invites_inviter?: Prisma.Journal_invitesListRelationFilter
+  journal_invites_invited?: Prisma.Journal_invitesListRelationFilter
   journals?: Prisma.JournalsListRelationFilter
   session?: Prisma.SessionListRelationFilter
-  journal_invites_invited?: Prisma.Journal_invitesListRelationFilter
-  journal_invites_inviter?: Prisma.Journal_invitesListRelationFilter
 }
 
 export type userOrderByWithRelationInput = {
@@ -218,10 +218,10 @@ export type userOrderByWithRelationInput = {
   account?: Prisma.accountOrderByRelationAggregateInput
   date_ideas?: Prisma.date_ideasOrderByRelationAggregateInput
   journal_entries?: Prisma.journal_entriesOrderByRelationAggregateInput
+  journal_invites_inviter?: Prisma.journal_invitesOrderByRelationAggregateInput
+  journal_invites_invited?: Prisma.journal_invitesOrderByRelationAggregateInput
   journals?: Prisma.journalsOrderByRelationAggregateInput
   session?: Prisma.sessionOrderByRelationAggregateInput
-  journal_invites_invited?: Prisma.journal_invitesOrderByRelationAggregateInput
-  journal_invites_inviter?: Prisma.journal_invitesOrderByRelationAggregateInput
 }
 
 export type userWhereUniqueInput = Prisma.AtLeast<{
@@ -238,10 +238,10 @@ export type userWhereUniqueInput = Prisma.AtLeast<{
   account?: Prisma.AccountListRelationFilter
   date_ideas?: Prisma.Date_ideasListRelationFilter
   journal_entries?: Prisma.Journal_entriesListRelationFilter
+  journal_invites_inviter?: Prisma.Journal_invitesListRelationFilter
+  journal_invites_invited?: Prisma.Journal_invitesListRelationFilter
   journals?: Prisma.JournalsListRelationFilter
   session?: Prisma.SessionListRelationFilter
-  journal_invites_invited?: Prisma.Journal_invitesListRelationFilter
-  journal_invites_inviter?: Prisma.Journal_invitesListRelationFilter
 }, "id" | "email">
 
 export type userOrderByWithAggregationInput = {
@@ -281,10 +281,10 @@ export type userCreateInput = {
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsCreateNestedManyWithoutUserInput
   session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
 }
 
 export type userUncheckedCreateInput = {
@@ -298,10 +298,10 @@ export type userUncheckedCreateInput = {
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
 }
 
 export type userUpdateInput = {
@@ -315,10 +315,10 @@ export type userUpdateInput = {
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
 }
 
 export type userUncheckedUpdateInput = {
@@ -332,10 +332,10 @@ export type userUncheckedUpdateInput = {
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
 }
 
 export type userCreateManyInput = {
@@ -459,24 +459,16 @@ export type userUpdateOneRequiredWithoutJournalsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutJournalsInput, Prisma.userUpdateWithoutJournalsInput>, Prisma.userUncheckedUpdateWithoutJournalsInput>
 }
 
-export type userCreateNestedOneWithoutJournal_invites_invitedInput = {
-  create?: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
-  connectOrCreate?: Prisma.userCreateOrConnectWithoutJournal_invites_invitedInput
-  connect?: Prisma.userWhereUniqueInput
-}
-
 export type userCreateNestedOneWithoutJournal_invites_inviterInput = {
   create?: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_inviterInput, Prisma.userUncheckedCreateWithoutJournal_invites_inviterInput>
   connectOrCreate?: Prisma.userCreateOrConnectWithoutJournal_invites_inviterInput
   connect?: Prisma.userWhereUniqueInput
 }
 
-export type userUpdateOneRequiredWithoutJournal_invites_invitedNestedInput = {
+export type userCreateNestedOneWithoutJournal_invites_invitedInput = {
   create?: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
   connectOrCreate?: Prisma.userCreateOrConnectWithoutJournal_invites_invitedInput
-  upsert?: Prisma.userUpsertWithoutJournal_invites_invitedInput
   connect?: Prisma.userWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutJournal_invites_invitedInput, Prisma.userUpdateWithoutJournal_invites_invitedInput>, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
 }
 
 export type userUpdateOneRequiredWithoutJournal_invites_inviterNestedInput = {
@@ -485,6 +477,14 @@ export type userUpdateOneRequiredWithoutJournal_invites_inviterNestedInput = {
   upsert?: Prisma.userUpsertWithoutJournal_invites_inviterInput
   connect?: Prisma.userWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutJournal_invites_inviterInput, Prisma.userUpdateWithoutJournal_invites_inviterInput>, Prisma.userUncheckedUpdateWithoutJournal_invites_inviterInput>
+}
+
+export type userUpdateOneRequiredWithoutJournal_invites_invitedNestedInput = {
+  create?: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
+  connectOrCreate?: Prisma.userCreateOrConnectWithoutJournal_invites_invitedInput
+  upsert?: Prisma.userUpsertWithoutJournal_invites_invitedInput
+  connect?: Prisma.userWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.userUpdateToOneWithWhereWithoutJournal_invites_invitedInput, Prisma.userUpdateWithoutJournal_invites_invitedInput>, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
 }
 
 export type userCreateNestedOneWithoutSessionInput = {
@@ -515,10 +515,10 @@ export type userCreateWithoutAccountInput = {
   updatedAt?: Date | string
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsCreateNestedManyWithoutUserInput
   session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
 }
 
 export type userUncheckedCreateWithoutAccountInput = {
@@ -531,10 +531,10 @@ export type userUncheckedCreateWithoutAccountInput = {
   updatedAt?: Date | string
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
 }
 
 export type userCreateOrConnectWithoutAccountInput = {
@@ -563,10 +563,10 @@ export type userUpdateWithoutAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
 }
 
 export type userUncheckedUpdateWithoutAccountInput = {
@@ -579,10 +579,10 @@ export type userUncheckedUpdateWithoutAccountInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
 }
 
 export type userCreateWithoutJournal_entriesInput = {
@@ -595,10 +595,10 @@ export type userCreateWithoutJournal_entriesInput = {
   updatedAt?: Date | string
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsCreateNestedManyWithoutUserInput
   session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
 }
 
 export type userUncheckedCreateWithoutJournal_entriesInput = {
@@ -611,10 +611,10 @@ export type userUncheckedCreateWithoutJournal_entriesInput = {
   updatedAt?: Date | string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
 }
 
 export type userCreateOrConnectWithoutJournal_entriesInput = {
@@ -643,10 +643,10 @@ export type userUpdateWithoutJournal_entriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
 }
 
 export type userUncheckedUpdateWithoutJournal_entriesInput = {
@@ -659,10 +659,10 @@ export type userUncheckedUpdateWithoutJournal_entriesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
 }
 
 export type userCreateWithoutDate_ideasInput = {
@@ -675,10 +675,10 @@ export type userCreateWithoutDate_ideasInput = {
   updatedAt?: Date | string
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsCreateNestedManyWithoutUserInput
   session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
 }
 
 export type userUncheckedCreateWithoutDate_ideasInput = {
@@ -691,10 +691,10 @@ export type userUncheckedCreateWithoutDate_ideasInput = {
   updatedAt?: Date | string
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
 }
 
 export type userCreateOrConnectWithoutDate_ideasInput = {
@@ -723,10 +723,10 @@ export type userUpdateWithoutDate_ideasInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
 }
 
 export type userUncheckedUpdateWithoutDate_ideasInput = {
@@ -739,10 +739,10 @@ export type userUncheckedUpdateWithoutDate_ideasInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
 }
 
 export type userCreateWithoutJournalsInput = {
@@ -756,9 +756,9 @@ export type userCreateWithoutJournalsInput = {
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
-  session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
+  session?: Prisma.sessionCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutJournalsInput = {
@@ -772,9 +772,9 @@ export type userUncheckedCreateWithoutJournalsInput = {
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
-  session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutJournalsInput = {
@@ -804,9 +804,9 @@ export type userUpdateWithoutJournalsInput = {
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
-  session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
+  session?: Prisma.sessionUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutJournalsInput = {
@@ -820,46 +820,9 @@ export type userUncheckedUpdateWithoutJournalsInput = {
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
-  session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
-}
-
-export type userCreateWithoutJournal_invites_invitedInput = {
-  id: string
-  name: string
-  email: string
-  emailVerified: boolean
-  image?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  account?: Prisma.accountCreateNestedManyWithoutUserInput
-  date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
-  journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
-  journals?: Prisma.journalsCreateNestedManyWithoutUserInput
-  session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
-}
-
-export type userUncheckedCreateWithoutJournal_invites_invitedInput = {
-  id: string
-  name: string
-  email: string
-  emailVerified: boolean
-  image?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
-  date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
-  journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
-  journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
-  session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
-}
-
-export type userCreateOrConnectWithoutJournal_invites_invitedInput = {
-  where: Prisma.userWhereUniqueInput
-  create: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutJournal_invites_inviterInput = {
@@ -873,9 +836,9 @@ export type userCreateWithoutJournal_invites_inviterInput = {
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsCreateNestedManyWithoutUserInput
   session?: Prisma.sessionCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutJournal_invites_inviterInput = {
@@ -889,9 +852,9 @@ export type userUncheckedCreateWithoutJournal_invites_inviterInput = {
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
   session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutJournal_invites_inviterInput = {
@@ -899,47 +862,41 @@ export type userCreateOrConnectWithoutJournal_invites_inviterInput = {
   create: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_inviterInput, Prisma.userUncheckedCreateWithoutJournal_invites_inviterInput>
 }
 
-export type userUpsertWithoutJournal_invites_invitedInput = {
-  update: Prisma.XOR<Prisma.userUpdateWithoutJournal_invites_invitedInput, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
+export type userCreateWithoutJournal_invites_invitedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  account?: Prisma.accountCreateNestedManyWithoutUserInput
+  date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
+  journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journals?: Prisma.journalsCreateNestedManyWithoutUserInput
+  session?: Prisma.sessionCreateNestedManyWithoutUserInput
+}
+
+export type userUncheckedCreateWithoutJournal_invites_invitedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
+  date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
+  journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
+  session?: Prisma.sessionUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type userCreateOrConnectWithoutJournal_invites_invitedInput = {
+  where: Prisma.userWhereUniqueInput
   create: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
-  where?: Prisma.userWhereInput
-}
-
-export type userUpdateToOneWithWhereWithoutJournal_invites_invitedInput = {
-  where?: Prisma.userWhereInput
-  data: Prisma.XOR<Prisma.userUpdateWithoutJournal_invites_invitedInput, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
-}
-
-export type userUpdateWithoutJournal_invites_invitedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  account?: Prisma.accountUpdateManyWithoutUserNestedInput
-  date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
-  journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
-  journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
-  session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
-}
-
-export type userUncheckedUpdateWithoutJournal_invites_invitedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
-  date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
-  journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
-  journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
-  session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
 }
 
 export type userUpsertWithoutJournal_invites_inviterInput = {
@@ -964,9 +921,9 @@ export type userUpdateWithoutJournal_invites_inviterInput = {
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutJournal_invites_inviterInput = {
@@ -980,9 +937,52 @@ export type userUncheckedUpdateWithoutJournal_invites_inviterInput = {
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
   session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type userUpsertWithoutJournal_invites_invitedInput = {
+  update: Prisma.XOR<Prisma.userUpdateWithoutJournal_invites_invitedInput, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
+  create: Prisma.XOR<Prisma.userCreateWithoutJournal_invites_invitedInput, Prisma.userUncheckedCreateWithoutJournal_invites_invitedInput>
+  where?: Prisma.userWhereInput
+}
+
+export type userUpdateToOneWithWhereWithoutJournal_invites_invitedInput = {
+  where?: Prisma.userWhereInput
+  data: Prisma.XOR<Prisma.userUpdateWithoutJournal_invites_invitedInput, Prisma.userUncheckedUpdateWithoutJournal_invites_invitedInput>
+}
+
+export type userUpdateWithoutJournal_invites_invitedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.accountUpdateManyWithoutUserNestedInput
+  date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
+  journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
+  session?: Prisma.sessionUpdateManyWithoutUserNestedInput
+}
+
+export type userUncheckedUpdateWithoutJournal_invites_invitedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
+  date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
+  journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
+  journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
+  session?: Prisma.sessionUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type userCreateWithoutSessionInput = {
@@ -996,9 +996,9 @@ export type userCreateWithoutSessionInput = {
   account?: Prisma.accountCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesCreateNestedManyWithoutUserInput
-  journals?: Prisma.journalsCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
   journal_invites_inviter?: Prisma.journal_invitesCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesCreateNestedManyWithoutUserInput
+  journals?: Prisma.journalsCreateNestedManyWithoutUserInput
 }
 
 export type userUncheckedCreateWithoutSessionInput = {
@@ -1012,9 +1012,9 @@ export type userUncheckedCreateWithoutSessionInput = {
   account?: Prisma.accountUncheckedCreateNestedManyWithoutUserInput
   date_ideas?: Prisma.date_ideasUncheckedCreateNestedManyWithoutUserInput
   journal_entries?: Prisma.journal_entriesUncheckedCreateNestedManyWithoutUserInput
-  journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
   journal_invites_inviter?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutInviterInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedCreateNestedManyWithoutUserInput
+  journals?: Prisma.journalsUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type userCreateOrConnectWithoutSessionInput = {
@@ -1044,9 +1044,9 @@ export type userUpdateWithoutSessionInput = {
   account?: Prisma.accountUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUpdateManyWithoutUserNestedInput
-  journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
   journal_invites_inviter?: Prisma.journal_invitesUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUpdateManyWithoutUserNestedInput
+  journals?: Prisma.journalsUpdateManyWithoutUserNestedInput
 }
 
 export type userUncheckedUpdateWithoutSessionInput = {
@@ -1060,9 +1060,9 @@ export type userUncheckedUpdateWithoutSessionInput = {
   account?: Prisma.accountUncheckedUpdateManyWithoutUserNestedInput
   date_ideas?: Prisma.date_ideasUncheckedUpdateManyWithoutUserNestedInput
   journal_entries?: Prisma.journal_entriesUncheckedUpdateManyWithoutUserNestedInput
-  journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
-  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
   journal_invites_inviter?: Prisma.journal_invitesUncheckedUpdateManyWithoutInviterNestedInput
+  journal_invites_invited?: Prisma.journal_invitesUncheckedUpdateManyWithoutUserNestedInput
+  journals?: Prisma.journalsUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -1074,20 +1074,20 @@ export type UserCountOutputType = {
   account: number
   date_ideas: number
   journal_entries: number
+  journal_invites_inviter: number
+  journal_invites_invited: number
   journals: number
   session: number
-  journal_invites_invited: number
-  journal_invites_inviter: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   account?: boolean | UserCountOutputTypeCountAccountArgs
   date_ideas?: boolean | UserCountOutputTypeCountDate_ideasArgs
   journal_entries?: boolean | UserCountOutputTypeCountJournal_entriesArgs
+  journal_invites_inviter?: boolean | UserCountOutputTypeCountJournal_invites_inviterArgs
+  journal_invites_invited?: boolean | UserCountOutputTypeCountJournal_invites_invitedArgs
   journals?: boolean | UserCountOutputTypeCountJournalsArgs
   session?: boolean | UserCountOutputTypeCountSessionArgs
-  journal_invites_invited?: boolean | UserCountOutputTypeCountJournal_invites_invitedArgs
-  journal_invites_inviter?: boolean | UserCountOutputTypeCountJournal_invites_inviterArgs
 }
 
 /**
@@ -1124,15 +1124,8 @@ export type UserCountOutputTypeCountJournal_entriesArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountJournalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.journalsWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.sessionWhereInput
+export type UserCountOutputTypeCountJournal_invites_inviterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.journal_invitesWhereInput
 }
 
 /**
@@ -1145,8 +1138,15 @@ export type UserCountOutputTypeCountJournal_invites_invitedArgs<ExtArgs extends 
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountJournal_invites_inviterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.journal_invitesWhereInput
+export type UserCountOutputTypeCountJournalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.journalsWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSessionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.sessionWhereInput
 }
 
 
@@ -1161,10 +1161,10 @@ export type userSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   account?: boolean | Prisma.user$accountArgs<ExtArgs>
   date_ideas?: boolean | Prisma.user$date_ideasArgs<ExtArgs>
   journal_entries?: boolean | Prisma.user$journal_entriesArgs<ExtArgs>
+  journal_invites_inviter?: boolean | Prisma.user$journal_invites_inviterArgs<ExtArgs>
+  journal_invites_invited?: boolean | Prisma.user$journal_invites_invitedArgs<ExtArgs>
   journals?: boolean | Prisma.user$journalsArgs<ExtArgs>
   session?: boolean | Prisma.user$sessionArgs<ExtArgs>
-  journal_invites_invited?: boolean | Prisma.user$journal_invites_invitedArgs<ExtArgs>
-  journal_invites_inviter?: boolean | Prisma.user$journal_invites_inviterArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1203,10 +1203,10 @@ export type userInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   account?: boolean | Prisma.user$accountArgs<ExtArgs>
   date_ideas?: boolean | Prisma.user$date_ideasArgs<ExtArgs>
   journal_entries?: boolean | Prisma.user$journal_entriesArgs<ExtArgs>
+  journal_invites_inviter?: boolean | Prisma.user$journal_invites_inviterArgs<ExtArgs>
+  journal_invites_invited?: boolean | Prisma.user$journal_invites_invitedArgs<ExtArgs>
   journals?: boolean | Prisma.user$journalsArgs<ExtArgs>
   session?: boolean | Prisma.user$sessionArgs<ExtArgs>
-  journal_invites_invited?: boolean | Prisma.user$journal_invites_invitedArgs<ExtArgs>
-  journal_invites_inviter?: boolean | Prisma.user$journal_invites_inviterArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type userIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1218,10 +1218,10 @@ export type $userPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     account: Prisma.$accountPayload<ExtArgs>[]
     date_ideas: Prisma.$date_ideasPayload<ExtArgs>[]
     journal_entries: Prisma.$journal_entriesPayload<ExtArgs>[]
+    journal_invites_inviter: Prisma.$journal_invitesPayload<ExtArgs>[]
+    journal_invites_invited: Prisma.$journal_invitesPayload<ExtArgs>[]
     journals: Prisma.$journalsPayload<ExtArgs>[]
     session: Prisma.$sessionPayload<ExtArgs>[]
-    journal_invites_invited: Prisma.$journal_invitesPayload<ExtArgs>[]
-    journal_invites_inviter: Prisma.$journal_invitesPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1628,10 +1628,10 @@ export interface Prisma__userClient<T, Null = never, ExtArgs extends runtime.Typ
   account<T extends Prisma.user$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$accountArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$accountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   date_ideas<T extends Prisma.user$date_ideasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$date_ideasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$date_ideasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journal_entries<T extends Prisma.user$journal_entriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journal_entriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_entriesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  journal_invites_inviter<T extends Prisma.user$journal_invites_inviterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journal_invites_inviterArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_invitesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  journal_invites_invited<T extends Prisma.user$journal_invites_invitedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journal_invites_invitedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_invitesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   journals<T extends Prisma.user$journalsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journalsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journalsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   session<T extends Prisma.user$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$sessionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$sessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  journal_invites_invited<T extends Prisma.user$journal_invites_invitedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journal_invites_invitedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_invitesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  journal_invites_inviter<T extends Prisma.user$journal_invites_inviterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.user$journal_invites_inviterArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$journal_invitesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2128,6 +2128,54 @@ export type user$journal_entriesArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * user.journal_invites_inviter
+ */
+export type user$journal_invites_inviterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the journal_invites
+   */
+  select?: Prisma.journal_invitesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the journal_invites
+   */
+  omit?: Prisma.journal_invitesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.journal_invitesInclude<ExtArgs> | null
+  where?: Prisma.journal_invitesWhereInput
+  orderBy?: Prisma.journal_invitesOrderByWithRelationInput | Prisma.journal_invitesOrderByWithRelationInput[]
+  cursor?: Prisma.journal_invitesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Journal_invitesScalarFieldEnum | Prisma.Journal_invitesScalarFieldEnum[]
+}
+
+/**
+ * user.journal_invites_invited
+ */
+export type user$journal_invites_invitedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the journal_invites
+   */
+  select?: Prisma.journal_invitesSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the journal_invites
+   */
+  omit?: Prisma.journal_invitesOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.journal_invitesInclude<ExtArgs> | null
+  where?: Prisma.journal_invitesWhereInput
+  orderBy?: Prisma.journal_invitesOrderByWithRelationInput | Prisma.journal_invitesOrderByWithRelationInput[]
+  cursor?: Prisma.journal_invitesWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Journal_invitesScalarFieldEnum | Prisma.Journal_invitesScalarFieldEnum[]
+}
+
+/**
  * user.journals
  */
 export type user$journalsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2173,54 +2221,6 @@ export type user$sessionArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
-}
-
-/**
- * user.journal_invites_invited
- */
-export type user$journal_invites_invitedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the journal_invites
-   */
-  select?: Prisma.journal_invitesSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the journal_invites
-   */
-  omit?: Prisma.journal_invitesOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.journal_invitesInclude<ExtArgs> | null
-  where?: Prisma.journal_invitesWhereInput
-  orderBy?: Prisma.journal_invitesOrderByWithRelationInput | Prisma.journal_invitesOrderByWithRelationInput[]
-  cursor?: Prisma.journal_invitesWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Journal_invitesScalarFieldEnum | Prisma.Journal_invitesScalarFieldEnum[]
-}
-
-/**
- * user.journal_invites_inviter
- */
-export type user$journal_invites_inviterArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the journal_invites
-   */
-  select?: Prisma.journal_invitesSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the journal_invites
-   */
-  omit?: Prisma.journal_invitesOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.journal_invitesInclude<ExtArgs> | null
-  where?: Prisma.journal_invitesWhereInput
-  orderBy?: Prisma.journal_invitesOrderByWithRelationInput | Prisma.journal_invitesOrderByWithRelationInput[]
-  cursor?: Prisma.journal_invitesWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.Journal_invitesScalarFieldEnum | Prisma.Journal_invitesScalarFieldEnum[]
 }
 
 /**

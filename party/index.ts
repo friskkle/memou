@@ -6,6 +6,9 @@ import { jwtVerify } from 'jose';
 import { prosemirrorJSONToYDoc, yDocToProsemirrorJSON } from 'y-prosemirror';
 import { getSchema } from '@tiptap/core';
 import StarterKit from '@tiptap/starter-kit';
+import Image from '@tiptap/extension-image';
+import TaskList from '@tiptap/extension-task-list'
+import TaskItem from '@tiptap/extension-task-item'
 
 type Env = {
   Main: DurableObjectNamespace<JournalServer>;
@@ -22,7 +25,49 @@ export class JournalServer extends YServer<Env> {
     debounceMaxWait: 10000,
   };
 
+  private hasUnsavedChanges = false;
+
+  private ensureYDocTable(): void {
+    this.ctx.storage.sql.exec(
+      'CREATE TABLE IF NOT EXISTS ydoc_state (id INTEGER PRIMARY KEY CHECK (id = 1), data BLOB NOT NULL)',
+    );
+  }
+
+  private loadYDocState(): Uint8Array | null {
+    this.ensureYDocTable();
+    const rows = this.ctx.storage.sql
+      .exec<{ data: ArrayBuffer }>('SELECT data FROM ydoc_state WHERE id = 1')
+      .toArray();
+    if (rows.length === 0 || !rows[0].data) {
+      return null;
+    }
+    return new Uint8Array(rows[0].data);
+  }
+
+  private persistYDocState(doc: Y.Doc = this.document): void {
+    this.ensureYDocTable();
+    const state = Y.encodeStateAsUpdate(doc);
+    this.ctx.storage.sql.exec(
+      'INSERT INTO ydoc_state (id, data) VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data',
+      state,
+    );
+  }
+
+  override async onStart(): Promise<void> {
+    await super.onStart();
+    this.document.on('update', () => {
+      this.hasUnsavedChanges = true;
+      this.persistYDocState();
+    });
+  }
+
   async onLoad(): Promise<Y.Doc | void> {
+    const storedState = this.loadYDocState();
+    if (storedState && storedState.byteLength > 0) {
+      Y.applyUpdate(this.document, storedState);
+      return;
+    }
+
     const docId = this.name;
     const userId = await this.ctx.storage.get<string>('userId');
     console.log(`Loading document for room: ${docId} for user: ${userId}`);
@@ -45,18 +90,20 @@ export class JournalServer extends YServer<Env> {
       content?: string;
       title?: string;
     };
-    if (!data?.content) {
+    if (!data?.content && !data?.title) {
       return;
     }
 
-    const schema = getSchema([StarterKit]);
-    const json = JSON.parse(data.content);
-    const ydoc = prosemirrorJSONToYDoc(schema, json, 'default');
+    const schema = getSchema([StarterKit, Image, TaskList, TaskItem]);
+    const ydoc = data.content
+      ? prosemirrorJSONToYDoc(schema, JSON.parse(data.content), 'default')
+      : new Y.Doc();
 
     if (data.title) {
       ydoc.getText('title').insert(0, data.title);
     }
 
+    this.persistYDocState(ydoc);
     return ydoc;
   }
 
@@ -73,6 +120,7 @@ export class JournalServer extends YServer<Env> {
     );
     console.log('Updated title:', title);
 
+    this.hasUnsavedChanges = false;
     const entry = await fetch(this.env.APP_API_BASE_URL + '/entries/update', {
       method: 'POST',
       headers: {
@@ -87,7 +135,23 @@ export class JournalServer extends YServer<Env> {
       }),
     });
     if (!entry.ok) {
+      this.hasUnsavedChanges = true;
       console.error('Failed to update entry');
+    }
+  }
+
+  override async onClose(
+    connection: Connection,
+    code: number,
+    reason: string,
+    wasClean: boolean,
+  ): Promise<void> {
+    await super.onClose(connection, code, reason, wasClean);
+    const remaining = Array.from(this.getConnections()).filter(
+      (c) => c.id !== connection.id,
+    );
+    if (remaining.length === 0 && this.hasUnsavedChanges) {
+      await this.onSave();
     }
   }
 

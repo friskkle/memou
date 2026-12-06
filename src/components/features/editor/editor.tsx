@@ -1,12 +1,14 @@
 "use client"
 
 import { useState, useEffect, useCallback } from 'react'
-import { useEditor, EditorContent } from '@tiptap/react'
+import { useEditor, EditorContent, type Editor } from '@tiptap/react'
 import StarterKit from "@tiptap/starter-kit"
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import Collaboration from '@tiptap/extension-collaboration'
 import CollaborationCaret from '@tiptap/extension-collaboration-caret'
+import Image from '@tiptap/extension-image'
+import FileHandler from '@tiptap/extension-file-handler'
 import { SlashCommandsExtension } from './commands-list'
 import SlashMenu from '@/src/components/features/editor/commands-menu'
 import { MenuPosition, CommandRange } from '@/src/components/features/editor/types'
@@ -23,9 +25,42 @@ export const editorProps = {
   }
 } as const
 
+/** Uploads an image file to S3 via /api/images and inserts its URL into the editor. */
+async function uploadAndInsertImage(editor: Editor, file: File, pos: number) {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  try {
+    const res = await fetch('/api/images', {
+      method: 'POST',
+      body: formData,
+    })
+
+    if (!res.ok) {
+      const errorData = await res.json().catch(() => ({}))
+      throw new Error(errorData.error || 'Failed to upload image')
+    }
+
+    const { url } = (await res.json()) as { url: string }
+
+    editor
+      .chain()
+      .insertContentAt(pos, {
+        type: 'image',
+        attrs: {
+          src: url,
+        },
+      })
+      .focus()
+      .run()
+  } catch (error) {
+    console.error('Image upload failed:', error)
+  }
+}
+
 
 // --- Collaborative Title (synced via Yjs shared text) ---
-const CollaborativeTitle = ({ ydoc }: { ydoc: Y.Doc }) => {
+const TitleBox = ({ ydoc }: { ydoc: Y.Doc }) => {
   const [title, setTitle] = useState("")
   const yText = ydoc.getText("title")
 
@@ -105,11 +140,30 @@ const CollaborativeTiptapEditor = ({ provider, ydoc, userName, userColor }: {
           color: userColor,
         },
       }),
+      Image,
+      FileHandler.configure({
+        allowedMimeTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
+        onDrop: (currentEditor, files, pos) => {
+          files.forEach((file) => {
+            void uploadAndInsertImage(currentEditor, file, pos)
+          })
+        },
+        onPaste: (currentEditor, files, htmlContent) => {
+          if (htmlContent) {
+            return false
+          }
+
+          const pos = currentEditor.state.selection.anchor
+          files.forEach((file) => {
+            void uploadAndInsertImage(currentEditor, file, pos)
+          })
+        },
+      })
     ],
     editorProps: {
       ...editorProps,
       handleKeyDown: (view, event): boolean => {
-        if (event.key === '/' && view.state.selection.empty) {
+        if (event.key === '/' && view.state.selection.empty) { // summon slash menu when / is pressed and no text is present in the caret
           const { from } = view.state.selection
           const coords = view.coordsAtPos(from)
 
@@ -208,7 +262,7 @@ export const CollaborativeEditor = ({ entryId, userName }: { entryId: string, us
       {provider ? (
         <>
           <div className="flex flex-col md:flex-row">
-            <CollaborativeTitle ydoc={ydoc} />
+            <TitleBox ydoc={ydoc} />
             <div className="flex items-center gap-2 mt-2 mb-1 ml-2 md:ml-auto">
               <div className={`h-2 w-2 rounded-full ${
                 status === 'connected' ? 'bg-green-500' : status === 'error' ? 'bg-jred' : 'bg-yellow-500 animate-pulse'
