@@ -15,6 +15,7 @@ import WrapTextIcon from '@mui/icons-material/WrapText'
 import UndoIcon from '@mui/icons-material/Undo'
 import RedoIcon from '@mui/icons-material/Redo'
 import CheckBoxIcon from '@mui/icons-material/CheckBox'
+import ImageIcon from '@mui/icons-material/Image';
 
 // Divider component
 const Divider = () => <div className="w-px h-6 bg-gray-200 mx-1 self-center" />
@@ -49,6 +50,50 @@ export function MenuBar({ editor }: { editor: Editor }) {
   if (!editor || !editorState) {
     return null
   }
+  
+  // Uploading Image
+  async function handleImageUpload() {
+    const input = document.createElement("input");
+    const pos = editor.state.selection.anchor;
+    input.type = "file";
+    input.accept = "image/*";
+    input.click();
+
+    input.onchange = async (event) => {
+      const file = (event.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      const formData = new FormData()
+      formData.append('file', file)
+
+      try {
+        const res = await fetch('/api/images', {
+          method: 'POST',
+          body: formData,
+        })
+
+        if (!res.ok) {
+          const errorData = await res.json().catch(() => ({}))
+          throw new Error(errorData.error || 'Failed to upload image')
+        }
+
+        const { url } = (await res.json()) as { url: string }
+
+        editor
+          .chain()
+          .insertContentAt(pos, {
+            type: 'image',
+            attrs: {
+              src: url,
+            },
+          })
+          .focus()
+          .run()
+      } catch (error) {
+        console.error("Image upload failed:", error);
+      }
+    };
+  }
+
 
   return (
     <div className="bg-white border border-gray-100 shadow-sm rounded-lg overflow-hidden transition-all duration-200 p-1 w-full flex items-center flex-wrap gap-1">
@@ -176,6 +221,14 @@ export function MenuBar({ editor }: { editor: Editor }) {
         title="Hard Break"
       >
         <WrapTextIcon fontSize="small" />
+      </OptionButton>
+
+      <Divider />
+
+      <OptionButton
+        onClick={handleImageUpload}
+        title='Insert Image'>
+        <ImageIcon />
       </OptionButton>
 
       <div className="grow" />

@@ -21,7 +21,7 @@ import { EditorSkeleton } from "../../elements/skeletons"
 
 export const editorProps = {
   attributes: {
-    class: `${styles.tiptap} focus:outline-none`
+    class: `${styles.tiptap} min-h-96 p-8 focus:outline-none`
   }
 } as const
 
@@ -140,19 +140,21 @@ const CollaborativeTiptapEditor = ({ provider, ydoc, userName, userColor }: {
           color: userColor,
         },
       }),
-      Image,
+      Image.configure({
+        resize: {
+          enabled: true,
+          alwaysPreserveAspectRatio: true,
+        }
+      }),
       FileHandler.configure({
         allowedMimeTypes: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'],
+        consumePasteEvent: true,
         onDrop: (currentEditor, files, pos) => {
           files.forEach((file) => {
             void uploadAndInsertImage(currentEditor, file, pos)
           })
         },
-        onPaste: (currentEditor, files, htmlContent) => {
-          if (htmlContent) {
-            return false
-          }
-
+        onPaste: (currentEditor, files) => {
           const pos = currentEditor.state.selection.anchor
           files.forEach((file) => {
             void uploadAndInsertImage(currentEditor, file, pos)
@@ -162,6 +164,42 @@ const CollaborativeTiptapEditor = ({ provider, ydoc, userName, userColor }: {
     ],
     editorProps: {
       ...editorProps,
+      // because of the resizing indicators, we need to explicitly declare that dragging the image should show the preview of the image only at 50% opacity
+      handleDOMEvents: {
+        dragstart: (_view, event) => {
+          const target = event.target as HTMLElement | null
+          const container = target?.closest('[data-resize-container]')
+          const img = container?.querySelector('img')
+          if (img && event.dataTransfer) {
+            const rect = img.getBoundingClientRect()
+            const previewWrapper = document.createElement('div')
+            previewWrapper.style.position = 'fixed'
+            previewWrapper.style.top = '-9999px'
+            previewWrapper.style.left = '-9999px'
+            previewWrapper.style.pointerEvents = 'none'
+
+            const imgClone = img.cloneNode(true) as HTMLImageElement
+            imgClone.style.width = `${rect.width}px`
+            imgClone.style.height = `${rect.height}px`
+            imgClone.style.opacity = '0.5'
+            imgClone.style.display = 'block'
+
+            previewWrapper.appendChild(imgClone)
+            document.body.appendChild(previewWrapper)
+
+            event.dataTransfer.setDragImage(
+              previewWrapper,
+              event.clientX - rect.left,
+              event.clientY - rect.top
+            )
+
+            requestAnimationFrame(() => {
+              previewWrapper.remove()
+            })
+          }
+          return false
+        },
+      },
       handleKeyDown: (view, event): boolean => {
         if (event.key === '/' && view.state.selection.empty) { // summon slash menu when / is pressed and no text is present in the caret
           const { from } = view.state.selection
@@ -232,8 +270,10 @@ const CollaborativeTiptapEditor = ({ provider, ydoc, userName, userColor }: {
         {editor && <MenuBar editor={editor} />}
       </div>
       <div
-        className="bg-white rounded-lg p-8 min-h-96 shadow-xl relative hover:cursor-text"
+        className="bg-white rounded-lg shadow-xl relative"
         onClick={focusEditor}
+        onDragOver={(e) => e.preventDefault()}
+        onDrop={(e) => e.preventDefault()}
       >
         <EditorContent editor={editor} />
         <SlashMenu

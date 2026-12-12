@@ -38,13 +38,13 @@
   & h5,
   & h6 {
     line-height: 1.1;
-    margin-top: 2.5rem;
+    margin-top: 1.5rem;
     text-wrap: pretty;
   }
 
   & h1,
   & h2 {
-    margin-top: 3.5rem;
+    margin-top: 2.5rem;
     margin-bottom: 1.5rem;
   }
 
@@ -104,6 +104,89 @@
     border-top: 1px solid rgb(229 231 235); /* Tailwind gray-200 as fallback */
     margin: 2rem 0;
   }
+
+  & img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    border-radius: 0.1rem;
+  }
+
+  & [data-resize-container] {
+    width: fit-content;
+  }
+
+  & [data-resize-container]:global(.ProseMirror-selectednode) [data-resize-wrapper] {
+    outline: 1px solid var(--color-jblue, #3b82f6);
+    border-radius: 0.125rem;
+  }
+
+  & [data-resize-handle] {
+    position: absolute;
+    background-color: gray;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    /* Corner points */
+    &[data-resize-handle='top-left'],
+    &[data-resize-handle='top-right'],
+    &[data-resize-handle='bottom-left'],
+    &[data-resize-handle='bottom-right'] {
+      width: 6px;
+      height: 6px;
+    }
+
+    &[data-resize-handle='top-left'] {
+      top: -5px;
+      left: -5px;
+      cursor: nwse-resize;
+    }
+
+    &[data-resize-handle='top-right'] {
+      top: -5px;
+      right: -5px;
+      cursor: nesw-resize;
+    }
+
+    &[data-resize-handle='bottom-left'] {
+      bottom: -5px;
+      left: -5px;
+      cursor: nesw-resize;
+    }
+
+    &[data-resize-handle='bottom-right'] {
+      bottom: -5px;
+      right: -5px;
+      cursor: nwse-resize;
+    }
+
+    /* Hide edge handles so only corner points are shown */
+    &[data-resize-handle='top'],
+    &[data-resize-handle='bottom'],
+    &[data-resize-handle='left'],
+    &[data-resize-handle='right'] {
+      display: none;
+    }
+  }
+
+  & [data-resize-container]:global(.ProseMirror-selectednode) [data-resize-handle],
+  & [data-resize-state='true'] [data-resize-handle] {
+    opacity: 0.5;
+    pointer-events: auto;
+  }
+
+  & [data-resize-state='true'] [data-resize-wrapper] {
+    outline: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 0.125rem;
+  }
+
 }
 
 /* Task List Styles */
